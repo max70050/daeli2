@@ -12,14 +12,23 @@ body {
 .navbar {
     position: fixed;
     top: 0; width: 100%;
-    display: flex; flex-direction: column; align-items: center;
-    padding: 30px 0; z-index: 1000;
-    color: white; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000;
+    color: white; 
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 20px 0;
+}
+
+.nav-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10%;
 }
 
 .navbar.nav-scrolled {
     background: rgba(255, 255, 255, 0.98);
-    color: #111; padding: 15px 0;
+    color: #111; 
+    padding: 15px 0;
     box-shadow: 0 2px 20px rgba(0,0,0,0.05);
 }
 
@@ -28,22 +37,43 @@ body {
 
 .logo {
     font-family: 'Playfair Display', serif;
-    font-size: 1.8rem; letter-spacing: 5px; font-weight: 700; margin-bottom: 15px;
+    font-size: 1.5rem; letter-spacing: 3px; font-weight: 700;
 }
 
+/* Nav Links (Desktop) */
 .nav-links {
+    display: flex;
+    justify-content: center;
     border-top: 1px solid rgba(255,255,255,0.2);
-    padding-top: 12px; width: 60%; text-align: center;
+    padding-top: 15px; 
+    margin-top: 15px;
 }
 
 .navbar.nav-scrolled .nav-links { border-top: 1px solid #eee; }
 
 .nav-links a {
-    color: white; text-decoration: none; margin: 0 15px;
+    color: inherit; text-decoration: none; margin: 0 15px;
     font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px;
+    transition: color 0.3s;
 }
 
-/* Hero Section mit Parallax-Bildern */
+.nav-links a:hover { color: #999; }
+
+/* Burger Menu Icon (Versteckt auf Desktop) */
+.burger {
+    display: none;
+    cursor: pointer;
+}
+
+.burger div {
+    width: 25px;
+    height: 2px;
+    background-color: currentColor;
+    margin: 5px;
+    transition: all 0.3s ease;
+}
+
+/* Hero Section */
 .hero {
     position: relative; height: 100vh; width: 100vw; overflow: hidden;
     display: flex; align-items: center; justify-content: center;
@@ -51,7 +81,7 @@ body {
 
 .parallax-wrapper {
     position: absolute;
-    top: 0; left: 0; width: 100%; height: 120%; /* Höher für Scroll-Spielraum */
+    top: 0; left: 0; width: 100%; height: 120%;
     z-index: 1;
 }
 
@@ -79,7 +109,7 @@ body {
 }
 
 /* Sektionen */
-.section-intro { padding: 140px 10%; text-align: center; }
+.section-intro { padding: 120px 10%; text-align: center; }
 .label { text-transform: uppercase; letter-spacing: 4px; font-size: 0.75rem; color: #999; margin-bottom: 20px; display: block; }
 h2 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 30px; line-height: 1.2; }
 
@@ -88,10 +118,10 @@ h2 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 30p
 .grid-item h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
 
 /* Kreative Sektion */
-.section-creative { padding: 100px 5%; background: #f9f9f9; }
+.section-creative { padding: 100px 10%; background: #f9f9f9; }
 .split-container { display: flex; align-items: center; max-width: 1200px; margin: 0 auto; gap: 80px; }
 .creative-text, .creative-image-wrapper { flex: 1; }
-.creative-image-wrapper { height: 600px; overflow: hidden; position: relative; }
+.creative-image-wrapper { height: 600px; overflow: hidden; position: relative; width: 100%; }
 .parallax-img { width: 100%; height: 120%; object-fit: cover; position: absolute; top: 0; }
 
 .stats-row { display: flex; gap: 40px; margin-top: 40px; }
@@ -101,7 +131,7 @@ h2 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 30p
 /* Parallax Break */
 .parallax-break {
     height: 50vh; background-attachment: fixed; background-size: cover; background-position: center;
-    display: flex; align-items: center; justify-content: center; color: white;
+    display: flex; align-items: center; justify-content: center; color: white; text-align: center; padding: 0 5%;
 }
 .break-content h2 { font-size: 4rem; }
 
@@ -115,7 +145,7 @@ h2 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 30p
 
 /* Footer */
 .footer { background: #111; color: white; padding: 100px 10% 40px; }
-.footer-top { display: flex; justify-content: space-between; margin-bottom: 60px; }
+.footer-top { display: flex; justify-content: space-between; margin-bottom: 60px; flex-wrap: wrap; gap: 40px; }
 .footer-col h4 { margin-bottom: 25px; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; }
 .footer-col a { display: block; color: #888; text-decoration: none; margin-bottom: 10px; }
 .footer-bottom { border-top: 1px solid #222; padding-top: 30px; text-align: center; color: #555; font-size: 0.8rem; }
@@ -127,3 +157,62 @@ h2 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 30p
 .slider-dots { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; gap: 15px; z-index: 20; }
 .dot { width: 8px; height: 8px; border: 1px solid white; border-radius: 50%; cursor: pointer; transition: 0.3s; }
 .dot.active { background: white; width: 30px; border-radius: 10px; }
+
+/* ========================================= */
+/* MOBILE RESPONSIVENESS & BURGER MENÜ       */
+/* ========================================= */
+@media screen and (max-width: 850px) {
+    /* Typografie Anpassungen für Mobile */
+    .hero-content h1 { font-size: 2.5rem; }
+    h2 { font-size: 2.2rem; }
+    .break-content h2 { font-size: 2.5rem; }
+    .logo { font-size: 1.2rem; letter-spacing: 2px; }
+
+    /* Burger Menü Aktivierung */
+    .burger { display: block; z-index: 1001; }
+    
+    .nav-links {
+        position: fixed;
+        right: -100%; /* Versteckt außerhalb des Bildschirms */
+        top: 0;
+        height: 100vh;
+        width: 100vw;
+        background-color: #111;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-top: 0;
+        border-top: none;
+        transition: right 0.4s ease-in-out;
+        z-index: 1000;
+    }
+
+    .nav-links a {
+        color: white !important; /* Auf Mobile immer weiß wegen dunklem Hintergrund */
+        font-size: 1.2rem;
+        margin: 20px 0;
+    }
+
+    /* Klasse für das offene Menü */
+    .nav-active { right: 0; }
+
+    /* Burger Animation Klassen */
+    .toggle .line1 { transform: rotate(-45deg) translate(-5px, 5px); }
+    .toggle .line2 { opacity: 0; }
+    .toggle .line3 { transform: rotate(45deg) translate(-5px, -5px); }
+
+    /* Verhindert das unsichtbar-werden der Navbar, wenn das Menü offen ist */
+    .navbar.nav-hidden.menu-open { transform: translateY(0); }
+
+    /* Sektionen Stacking (alles untereinander) */
+    .grid-container { grid-template-columns: 1fr; gap: 30px; }
+    .split-container { flex-direction: column; gap: 40px; }
+    .creative-image-wrapper { height: 400px; }
+    
+    .gallery-staggered { grid-template-columns: 1fr; gap: 20px; }
+    .gal-item.large { height: 400px; grid-row: auto; }
+    .gal-item.small, .gal-item.medium { height: 300px; }
+
+    .footer-top { flex-direction: column; text-align: center; }
+}
