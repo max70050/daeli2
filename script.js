@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(() => {
         let next = (currentSlide + 1) % 4;
         updateSlider(next);
-    }, 4000);
+    }, 6000);
 
     // --- SCROLL LOGIK (Der starke Parallax-Effekt) ---
     window.addEventListener('scroll', () => {
