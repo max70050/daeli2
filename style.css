@@ -216,3 +216,143 @@ h2 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 30p
 
     .footer-top { flex-direction: column; text-align: center; }
 }
+
+/* ========================================= */
+/* IMPRESSUM & DATENSCHUTZ MODALS            */
+/* ========================================= */
+
+body.legal-modal-open {
+    overflow: hidden;
+}
+
+.legal-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.legal-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.legal-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.72);
+    backdrop-filter: blur(7px);
+}
+
+.legal-modal-content {
+    position: relative;
+    z-index: 1;
+    width: min(900px, 100%);
+    max-height: min(82vh, 900px);
+    overflow: hidden;
+    background: #fff;
+    color: #333;
+    box-shadow: 0 30px 100px rgba(0,0,0,0.35);
+    transform: translateY(25px) scale(0.98);
+    transition: transform 0.35s ease;
+}
+
+.legal-modal.is-open .legal-modal-content {
+    transform: translateY(0) scale(1);
+}
+
+.legal-modal-inner {
+    max-height: min(82vh, 900px);
+    overflow-y: auto;
+    padding: 70px 9% 75px;
+    scrollbar-width: thin;
+}
+
+.legal-modal-inner h2 {
+    margin-bottom: 45px;
+}
+
+.legal-modal-inner h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    margin: 35px 0 10px;
+}
+
+.legal-modal-inner p {
+    max-width: 760px;
+    margin-bottom: 14px;
+}
+
+.legal-modal-inner a {
+    color: #333;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.legal-status {
+    margin-top: 45px;
+    color: #888;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.legal-modal-close {
+    position: absolute;
+    top: 18px;
+    right: 24px;
+    z-index: 5;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    color: #111;
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.legal-modal-close:hover {
+    transform: rotate(90deg);
+    color: #888;
+}
+
+@media screen and (max-width: 850px) {
+    .legal-modal {
+        padding: 12px;
+    }
+
+    .legal-modal-content {
+        max-height: 92vh;
+    }
+
+    .legal-modal-inner {
+        max-height: 92vh;
+        padding: 60px 8% 55px;
+    }
+
+    .legal-modal-inner h2 {
+        font-size: 2.2rem;
+        margin-bottom: 35px;
+    }
+
+    .legal-modal-inner h3 {
+        font-size: 1.15rem;
+        margin-top: 28px;
+    }
+
+    .legal-modal-close {
+        top: 12px;
+        right: 14px;
+    }
+}
